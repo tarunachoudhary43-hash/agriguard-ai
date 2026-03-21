@@ -169,8 +169,8 @@ export default function Home() {
             <span className="gradient-text">Transform Your Farm?</span>
           </h2>
           <p className="cta-desc">
-            Join thousands of farmers using AI to increase yields, reduce losses, and build a
-            sustainable future.
+            Start using AI-powered tools to increase yields, detect diseases early, and build a
+            more sustainable farming future.
           </p>
           <div className="cta-actions">
             <Link to="/crop-doctor" className="btn btn-primary btn-lg">

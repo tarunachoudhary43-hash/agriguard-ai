@@ -56,11 +56,12 @@ export const sdgGoals = [
   },
 ];
 
+// Real statistics from UN FAO & World Bank — the global crisis we're solving
 export const impactStats = [
-  { label: 'Farmers Empowered', value: 12500, suffix: '+', icon: '👨‍🌾' },
-  { label: 'Crops Saved', value: 45000, suffix: '+', icon: '🌾' },
-  { label: 'Diseases Detected', value: 8700, suffix: '+', icon: '🔬' },
-  { label: 'Countries Reached', value: 34, suffix: '', icon: '🌏' },
+  { label: 'People Facing Hunger (UN 2024)', value: 828, suffix: 'M', icon: '🍽️' },
+  { label: 'Smallholder Farmers Worldwide', value: 500, suffix: 'M', icon: '👨‍🌾' },
+  { label: 'Crop Losses to Disease Yearly', value: 40, suffix: '%', icon: '🦠' },
+  { label: 'Countries Affected by Food Crisis', value: 48, suffix: '+', icon: '🌏' },
 ];
 
 export const cropDiseases = [
