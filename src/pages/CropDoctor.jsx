@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
-import { Upload, Camera, Trash2, Zap, Bug, Shield, Leaf, AlertTriangle } from 'lucide-react';
-import { analyzePlantDisease, getApiKey } from '../services/ai';
+import { Upload, Camera, Trash2, Zap, Bug, Shield, Apple, AlertTriangle } from 'lucide-react';
+import { analyzeFruitQuality, getApiKey } from '../services/ai';
 import './CropDoctor.css';
 
 function getSeverityBadge(severity) {
@@ -11,7 +11,7 @@ function getSeverityBadge(severity) {
   return 'badge badge-green';
 }
 
-export default function CropDoctor() {
+export default function FruitDoctor() {
   const [image, setImage] = useState(null);
   const [imageBase64, setImageBase64] = useState('');
   const [description, setDescription] = useState('');
@@ -46,7 +46,7 @@ export default function CropDoctor() {
     setLoading(true);
     setError('');
     try {
-      const res = await analyzePlantDisease(imageBase64, description);
+      const res = await analyzeFruitQuality(imageBase64, description);
       setResult(res);
     } catch (err) {
       setError(err.message);
@@ -68,11 +68,11 @@ export default function CropDoctor() {
       <div className="container">
         <div className="page-header">
           <h1 className="section-title">
-            🩺 AI <span className="gradient-text">Crop Doctor</span>
+            🩺 AI <span className="gradient-text">Fruit Doctor</span>
           </h1>
           <p className="section-subtitle">
-            Upload a photo of your plant and let our AI diagnose diseases, suggest treatments,
-            and help you protect your harvest.
+            Upload a photo of your fruit and let our AI diagnose diseases, detect ripeness, 
+            suggest storage tips, and help you ensure food safety.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export default function CropDoctor() {
               <div className="cd-dropzone-icon">
                 <Upload size={32} />
               </div>
-              <div className="cd-dropzone-title">Drop your plant image here</div>
+              <div className="cd-dropzone-title">Drop your fruit image here</div>
               <div className="cd-dropzone-sub">or click to browse • JPG, PNG up to 10MB</div>
               <input
                 ref={fileRef}
@@ -102,10 +102,10 @@ export default function CropDoctor() {
         ) : (
           <>
             <div className="cd-preview">
-              <img src={image} alt="Uploaded plant" />
+              <img src={image} alt="Uploaded fruit" />
               <div className="cd-preview-overlay">
                 <span style={{ fontSize: 'var(--text-sm)', color: 'rgba(255,255,255,0.8)' }}>
-                  <Camera size={14} style={{ display: 'inline', verticalAlign: 'middle' }} /> Plant image uploaded
+                  <Camera size={14} style={{ display: 'inline', verticalAlign: 'middle' }} /> Fruit image uploaded
                 </span>
                 <button className="btn btn-secondary" onClick={handleClear} style={{ padding: '0.4rem 1rem', fontSize: 'var(--text-xs)' }}>
                   <Trash2 size={14} /> Remove
@@ -116,7 +116,7 @@ export default function CropDoctor() {
             <div className="cd-desc-input">
               <textarea
                 className="input-field"
-                placeholder="(Optional) Describe what you see — e.g., 'Yellow spots on tomato leaves, curling edges'..."
+                placeholder="(Optional) Describe what you see — e.g., 'Brown spots on apple skin, soft texture'..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
@@ -139,7 +139,7 @@ export default function CropDoctor() {
           <div className="cd-loading">
             <div className="spinner" style={{ width: 40, height: 40 }} />
             <div className="cd-loading-text">
-              AI is analyzing your plant image...<br />
+              AI is analyzing your fruit image...<br />
               <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>This may take a few seconds</span>
             </div>
           </div>
@@ -152,9 +152,9 @@ export default function CropDoctor() {
             <div className="cd-result-header glass-card-static">
               <div>
                 <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
-                  Diagnosis Result
+                  Analysis Result
                 </div>
-                <div className="cd-disease-name gradient-text">{result.disease_name}</div>
+                <div className="cd-disease-name gradient-text">{result.condition_name || result.disease_name}</div>
               </div>
               <div className="cd-badges">
                 <span className={getSeverityBadge(result.severity)}>
@@ -196,7 +196,7 @@ export default function CropDoctor() {
 
               {result.treatment?.organic?.length > 0 && (
                 <div className="cd-detail-card glass-card-static">
-                  <div className="cd-detail-title"><Leaf size={18} style={{ color: 'var(--color-accent-emerald)' }} /> Organic Treatments</div>
+                  <div className="cd-detail-title"><Apple size={18} style={{ color: 'var(--color-accent-emerald)' }} /> Natural Solutions</div>
                   <ul className="cd-detail-list">
                     {result.treatment.organic.map((t, i) => <li key={i}>{t}</li>)}
                   </ul>
@@ -233,7 +233,7 @@ export default function CropDoctor() {
 
             <div style={{ textAlign: 'center', marginTop: 'var(--space-8)' }}>
               <button className="btn btn-secondary" onClick={handleClear}>
-                Analyze Another Plant
+                Analyze Another Fruit
               </button>
             </div>
           </div>

@@ -8,10 +8,10 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-top">
           <div className="footer-brand">
-            <div className="footer-brand-name gradient-text">🌾 AgriGuard AI</div>
+            <div className="footer-brand-name gradient-text">🍎 AgriGuard AI</div>
             <p className="footer-brand-desc">
-              AI-Powered Precision Agriculture & Food Security Platform. Empowering farmers
-              worldwide with intelligent tools for a hunger-free 2030.
+              AI-Powered Fruit Quality & Ripeness Detection Platform. Empowering consumers
+              and farmers with intelligent tools for better nutrition and less waste.
             </p>
             <div className="footer-sdg-badges">
               {sdgGoals.map((sdg) => (
@@ -30,7 +30,7 @@ export default function Footer() {
           <div>
             <h4 className="footer-col-title">Platform</h4>
             <ul className="footer-links">
-              <li><Link to="/crop-doctor">Crop Doctor</Link></li>
+              <li><Link to="/fruit-analysis">Fruit Analysis</Link></li>
               <li><Link to="/crop-advisor">Smart Advisor</Link></li>
               <li><Link to="/farm-chat">Farm Chat</Link></li>
               <li><Link to="/dashboard">Impact Dashboard</Link></li>

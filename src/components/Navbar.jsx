@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Sprout, Stethoscope, Wheat, MessageSquare, BarChart3, Settings, Menu, X } from 'lucide-react';
+import { Apple, Activity, LayoutDashboard, MessageSquare, Settings, Menu, X, Sparkles } from 'lucide-react';
 import './Navbar.css';
 
 const navItems = [
-  { to: '/', label: 'Home', icon: Sprout, end: true },
-  { to: '/crop-doctor', label: 'Crop Doctor', icon: Stethoscope },
-  { to: '/crop-advisor', label: 'Advisor', icon: Wheat },
+  { to: '/', label: 'Home', icon: Apple, end: true },
+  { to: '/fruit-doctor', label: 'Fruit Doctor', icon: Activity },
+  { to: '/fruit-analysis', label: 'Ripeness', icon: Sparkles },
   { to: '/farm-chat', label: 'Farm Chat', icon: MessageSquare },
-  { to: '/dashboard', label: 'Dashboard', icon: BarChart3 },
+  { to: '/dashboard', label: 'Market', icon: LayoutDashboard },
 ];
 
 export default function Navbar() {
@@ -25,7 +25,7 @@ export default function Navbar() {
     <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <div className="navbar-inner">
         <Link to="/" className="navbar-logo">
-          <div className="navbar-logo-icon">🌾</div>
+          <div className="navbar-logo-icon">🍎</div>
           <span>AgriGuard AI</span>
         </Link>
 

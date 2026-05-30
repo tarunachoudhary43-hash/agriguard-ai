@@ -2,7 +2,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import CropDoctor from './pages/CropDoctor';
+import FruitDoctor from './pages/CropDoctor';
+import FruitAnalysis from './pages/FruitAnalysis';
 import CropAdvisor from './pages/CropAdvisor';
 import FarmChat from './pages/FarmChat';
 import Dashboard from './pages/Dashboard';
@@ -15,7 +16,8 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/crop-doctor" element={<CropDoctor />} />
+          <Route path="/fruit-doctor" element={<FruitDoctor />} />
+          <Route path="/fruit-analysis" element={<FruitAnalysis />} />
           <Route path="/crop-advisor" element={<CropAdvisor />} />
           <Route path="/farm-chat" element={<FarmChat />} />
           <Route path="/dashboard" element={<Dashboard />} />

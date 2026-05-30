@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Sparkles, AlertTriangle } from 'lucide-react';
-import { getCropRecommendations, getApiKey } from '../services/ai';
+import { Sparkles, AlertTriangle, Apple } from 'lucide-react';
+import { getFruitRecommendations, getApiKey } from '../services/ai';
 import { regions, soilTypes, seasons, waterAvailability } from '../data/sdgData';
 import './CropAdvisor.css';
 
@@ -45,11 +45,11 @@ export default function CropAdvisor() {
       <div className="container">
         <div className="page-header">
           <h1 className="section-title">
-            🌱 Smart <span className="gradient-text">Crop Advisor</span>
+             Smart <span className="gradient-text">Fruit Advisor</span>
           </h1>
           <p className="section-subtitle">
-            Tell us about your farming conditions, and our AI will recommend the best crops
-            for maximum yield and profitability.
+            Tell us about your region and conditions, and our AI will recommend the best fruit varieties
+            to grow for maximum quality and yield.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export default function CropAdvisor() {
           <form className="ca-form-card glass-card-static" onSubmit={handleSubmit}>
             <div className="ca-form-grid">
               <div className="form-group">
-                <label className="form-label">Region</label>
+                <label className="form-label">Growing Region</label>
                 <select className="select-field" value={form.region} onChange={(e) => handleChange('region', e.target.value)}>
                   <option value="">Select region...</option>
                   {regions.map((r) => <option key={r} value={r}>{r}</option>)}
@@ -118,7 +118,7 @@ export default function CropAdvisor() {
           <div className="ca-loading">
             <div className="spinner" style={{ width: 40, height: 40 }} />
             <div style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>
-              AI is analyzing your conditions and finding the best crops...
+              AI is analyzing your conditions and finding the best fruit varieties...
             </div>
           </div>
         )}
@@ -130,51 +130,51 @@ export default function CropAdvisor() {
                 <Sparkles size={12} /> AI Recommendations Ready
               </div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'var(--text-2xl)' }}>
-                Top Crop Picks for Your Farm
+                Top Fruit Picks for Your Location
               </h2>
             </div>
 
             <div className="ca-results-grid">
-              {result.recommendations?.map((crop, i) => (
+              {result.recommendations?.map((fruit, i) => (
                 <div key={i} className="ca-crop-card glass-card">
                   <div className="ca-crop-rank">{i + 1}</div>
-                  <div className="ca-crop-emoji">{crop.emoji || '🌿'}</div>
-                  <div className="ca-crop-name">{crop.crop_name}</div>
+                  <div className="ca-crop-emoji">{fruit.emoji || '🍎'}</div>
+                  <div className="ca-crop-name">{fruit.fruit_name || fruit.crop_name}</div>
                   <div className="ca-score-bar">
-                    <div className="ca-score-fill" style={{ width: `${crop.suitability_score || 80}%` }} />
+                    <div className="ca-score-fill" style={{ width: `${fruit.suitability_score || 80}%` }} />
                   </div>
                   <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-accent-green)', marginBottom: 'var(--space-3)', fontWeight: 600 }}>
-                    {crop.suitability_score || 80}% Match
+                    {fruit.suitability_score || 80}% Match
                   </div>
 
                   <div className="ca-crop-details">
                     <div className="ca-crop-detail">
                       <span className="ca-crop-detail-label">Expected Yield</span>
-                      <span className="ca-crop-detail-value">{crop.expected_yield}</span>
+                      <span className="ca-crop-detail-value">{fruit.expected_yield}</span>
                     </div>
                     <div className="ca-crop-detail">
                       <span className="ca-crop-detail-label">Investment</span>
-                      <span className="ca-crop-detail-value">{crop.investment_level}</span>
+                      <span className="ca-crop-detail-value">{fruit.investment_level}</span>
                     </div>
                     <div className="ca-crop-detail">
                       <span className="ca-crop-detail-label">Water Needs</span>
-                      <span className="ca-crop-detail-value">{crop.water_needs}</span>
+                      <span className="ca-crop-detail-value">{fruit.water_needs}</span>
                     </div>
                     <div className="ca-crop-detail">
                       <span className="ca-crop-detail-label">Duration</span>
-                      <span className="ca-crop-detail-value">{crop.growth_duration}</span>
+                      <span className="ca-crop-detail-value">{fruit.growth_duration}</span>
                     </div>
                     <div className="ca-crop-detail">
                       <span className="ca-crop-detail-label">Climate Resilience</span>
-                      <span className="ca-crop-detail-value">{crop.climate_resilience}</span>
+                      <span className="ca-crop-detail-value">{fruit.climate_resilience}</span>
                     </div>
                   </div>
 
-                  {crop.tips?.length > 0 && (
+                  {fruit.tips?.length > 0 && (
                     <div className="ca-crop-tips">
                       <div className="ca-crop-tips-title">Pro Tips</div>
                       <ul className="ca-crop-tips-list">
-                        {crop.tips.map((t, j) => <li key={j}>{t}</li>)}
+                        {fruit.tips.map((t, j) => <li key={j}>{t}</li>)}
                       </ul>
                     </div>
                   )}

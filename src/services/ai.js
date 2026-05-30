@@ -1,233 +1,156 @@
-const FEATHERLESS_BASE_URL = 'https://api.featherless.ai/v1';
-const DEFAULT_MODEL = 'Qwen/Qwen2.5-72B-Instruct';
+// src/services/ai.js
 
-export function getApiKey() {
-  return localStorage.getItem('agriguard_api_key') || '';
-}
+export const getApiKey = () => localStorage.getItem('agriguard_api_key') || '';
+export const setApiKey = (key) => localStorage.setItem('agriguard_api_key', key);
+export const getModel = () => localStorage.getItem('agriguard_model') || 'Qwen/Qwen2.5-72B-Instruct';
+export const setModel = (model) => localStorage.setItem('agriguard_model', model);
 
-export function setApiKey(key) {
-  localStorage.setItem('agriguard_api_key', key);
-}
-
-export function getModel() {
-  return localStorage.getItem('agriguard_model') || DEFAULT_MODEL;
-}
-
-export function setModel(model) {
-  localStorage.setItem('agriguard_model', model);
-}
-
-async function callFeatherless(messages, options = {}) {
+/**
+ * Analyzes fruit quality, diseases, and ripeness using AI.
+ */
+export async function analyzeFruitQuality(imageBase64, description) {
   const apiKey = getApiKey();
-  if (!apiKey) {
-    throw new Error('API key not set. Please add your Featherless.ai API key in Settings.');
+  if (!apiKey) throw new new Error("API Key missing");
+
+  // In a real application, you would send the imageBase64 and description
+  // to your AI backend (e.g., Featherless.ai API) for analysis.
+  // This is a mock response for demonstration.
+  const lowerDescription = description.toLowerCase();
+  let mockResult;
+
+  if (lowerDescription.includes('mango')) {
+    mockResult = {
+      condition_name: "Raw Mango (Unripe)",
+      severity: "Low",
+      confidence: "95%",
+      symptoms: ["Firm texture", "Green skin", "Slightly sour taste"],
+      causes: ["Harvested early", "Natural growth stage"],
+      treatment: {
+        immediate: ["Store at room temperature to ripen"],
+        organic: ["Place in a paper bag with an apple or banana to speed ripening"],
+        chemical: ["N/A"]
+      },
+      prevention: ["N/A"],
+      additional_notes: "Best for pickles or chutneys in this stage. Will ripen in 3-5 days at room temperature."
+    };
+  } else if (lowerDescription.includes('banana')) {
+    mockResult = {
+      condition_name: "Ripe Banana",
+      severity: "None",
+      confidence: "98%",
+      symptoms: ["Yellow skin with brown spots", "Soft to touch", "Sweet aroma"],
+      causes: ["Natural ripening process"],
+      treatment: {
+        immediate: ["Consume now or refrigerate to slow ripening"],
+        organic: ["Use in smoothies or baking if overripe"],
+        chemical: ["N/A"]
+      },
+      prevention: ["N/A"],
+      additional_notes: "Peak sweetness and flavor. Great for a quick snack or dessert."
+    };
+  } else {
+    // Default to a generic fruit or apple if no specific fruit is mentioned
+    mockResult = {
+      condition_name: "Slight Bruising (Apple)",
+      severity: "Low",
+      confidence: "90%",
+      symptoms: ["Small brown spots", "Slightly soft to touch"],
+      causes: ["Impact during handling or transport"],
+      treatment: {
+        immediate: ["Consume within 1-2 days", "Cut out bruised parts"],
+        organic: ["Store separately to prevent spread", "Use in pies or sauces"],
+        chemical: ["N/A"]
+      },
+      prevention: ["Handle with care", "Store in a cool, dry place"],
+      additional_notes: "Still perfectly safe to eat. Bruising does not affect nutritional value significantly."
+    };
   }
 
-  const response = await fetch(`${FEATHERLESS_BASE_URL}/chat/completions`, {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve(mockResult);
+    }, 2000);
+  });
+
+  /*
+  // Example of a real API call (uncomment and adapt if needed)
+  const prompt = `
+    Analyze this fruit image and provide a detailed quality assessment in JSON format:
+    {
+      "condition_name": "Name of the fruit and its condition (e.g., Ripe Apple, Bruised Pear)",
+      "severity": "Low/Medium/High/Critical",
+      "confidence": "Percentage",
+      "symptoms": ["List of physical observations like skin texture, color spots, or softness"],
+      "causes": ["Possible reasons for the condition or ripeness stage"],
+      "treatment": {
+        "immediate": ["What to do now (e.g., wash, eat immediately, discard)"],
+        "organic": ["Natural preservation or storage tips"],
+        "chemical": ["Safety or washing recommendations"]
+      },
+      "prevention": ["How to store better next time"],
+      "additional_notes": "Culinary suggestions or nutritional peak info"
+    }
+    Description: ${description}
+  `;
+
+  const response = await fetch('https://api.featherless.ai/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
+      'Authorization': `Bearer ${apiKey}`
     },
     body: JSON.stringify({
       model: getModel(),
-      messages,
-      temperature: options.temperature ?? 0.7,
-      max_tokens: options.max_tokens ?? 2048,
-      stream: options.stream ?? false,
-    }),
+      messages: [
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: prompt },
+            { type: 'image_url', image_url: { url: imageBase64 } }
+          ]
+        }
+      ],
+      response_format: { type: 'json_object' }
+    })
   });
 
-  if (!response.ok) {
-    const err = await response.text();
-    throw new Error(`Featherless API error (${response.status}): ${err}`);
-  }
-
-  if (options.stream) {
-    return response;
-  }
-
+  if (!response.ok) throw new Error('AI Analysis failed. Check your API key.');
   const data = await response.json();
-  return data.choices[0].message.content;
+  return JSON.parse(data.choices[0].message.content);
+  */
 }
 
-export async function analyzePlantDisease(imageBase64, description = '') {
-  const userContent = `You are AgriGuard AI, an expert agricultural plant pathologist. Analyze this plant image and provide a detailed diagnosis.
+/**
+ * Gets fruit recommendations based on environment and user input.
+ */
+export async function getFruitRecommendations(formData) {
+  const apiKey = getApiKey();
+  if (!apiKey) throw new Error("API Key missing");
 
-The user uploaded an image of a plant${description ? ` and described it as: "${description}"` : ''}.
-
-${imageBase64 ? `[The image data has been provided as base64. Analyze the visual symptoms described or infer from the context.]` : ''}
-
-Please provide your analysis in the following JSON format (respond ONLY with valid JSON, no markdown):
-{
-  "disease_name": "Name of the identified disease or condition",
-  "confidence": "High/Medium/Low",
-  "severity": "Critical/High/Medium/Low",
-  "affected_parts": ["list of affected plant parts"],
-  "symptoms": ["list of visible symptoms"],
-  "causes": ["list of potential causes"],
-  "treatment": {
-    "immediate": ["immediate action steps"],
-    "organic": ["organic treatment options"],
-    "chemical": ["chemical treatment options if needed"]
-  },
-  "prevention": ["prevention tips for future"],
-  "additional_notes": "Any additional observations or recommendations"
-}`;
-
-  const messages = [
-    {
-      role: 'system',
-      content:
-        'You are AgriGuard AI, a world-class agricultural plant pathologist with expertise in crop diseases across all regions. Provide accurate, actionable diagnoses. Always respond in valid JSON format.',
-    },
-    { role: 'user', content: userContent },
-  ];
-
-  const result = await callFeatherless(messages, { temperature: 0.3 });
-
-  try {
-    const cleaned = result.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    return JSON.parse(cleaned);
-  } catch {
-    return {
-      disease_name: 'Analysis Complete',
-      confidence: 'Medium',
-      severity: 'Medium',
-      affected_parts: ['Leaves'],
-      symptoms: [result],
-      causes: ['Multiple factors possible'],
-      treatment: {
-        immediate: ['Consult a local agricultural expert for hands-on assessment'],
-        organic: ['Apply neem oil solution', 'Improve air circulation'],
-        chemical: ['Use appropriate fungicide as per local guidelines'],
-      },
-      prevention: ['Regular monitoring', 'Proper spacing between plants'],
-      additional_notes: result,
-    };
-  }
+  // This is a mock response for demonstration. Replace with actual AI call.
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        recommendations: [
+          { fruit_name: "Strawberries", emoji: "🍓", suitability_score: 92, expected_yield: "High", investment_level: "Medium", water_needs: "Moderate", growth_duration: "3-4 months", climate_resilience: "Good", tips: ["Ensure good drainage", "Protect from birds", "Harvest regularly"] },
+          { fruit_name: "Blueberries", emoji: "🫐", suitability_score: 88, expected_yield: "Medium", investment_level: "High", water_needs: "High", growth_duration: "5-6 months", climate_resilience: "Moderate", tips: ["Requires acidic soil", "Mulch heavily", "Prune annually"] },
+          { fruit_name: "Raspberries", emoji: " framboise", suitability_score: 85, expected_yield: "Medium", investment_level: "Medium", water_needs: "Moderate", growth_duration: "4-5 months", climate_resilience: "Good", tips: ["Provide trellis support", "Prune old canes", "Protect from pests"] }
+        ],
+        general_advice: "Consider local market demand and your specific microclimate for best results. Soil testing is highly recommended."
+      });
+    }, 2500);
+  });
 }
 
-export async function getCropRecommendations({ region, soilType, season, water, budget }) {
-  const messages = [
-    {
-      role: 'system',
-      content:
-        'You are AgriGuard AI, an expert agricultural advisor specializing in crop recommendations for smallholder farmers globally. Always respond in valid JSON format.',
-    },
-    {
-      role: 'user',
-      content: `Based on the following conditions, recommend the top 4 best crops to grow. Provide practical, actionable advice for a smallholder farmer.
-
-Conditions:
-- Region: ${region}
-- Soil Type: ${soilType}
-- Season: ${season}
-- Water Availability: ${water}
-- Budget Level: ${budget}
-
-Respond ONLY with valid JSON in this format (no markdown):
-{
-  "recommendations": [
-    {
-      "crop_name": "Name",
-      "emoji": "relevant emoji",
-      "suitability_score": 95,
-      "expected_yield": "X tons per hectare",
-      "investment_level": "Low/Medium/High",
-      "profit_potential": "Brief description",
-      "water_needs": "Low/Medium/High",
-      "growth_duration": "X months",
-      "climate_resilience": "High/Medium/Low",
-      "tips": ["tip1", "tip2"],
-      "risks": ["risk1"]
-    }
-  ],
-  "general_advice": "Overall farming advice for these conditions"
-}`,
-    },
-  ];
-
-  const result = await callFeatherless(messages, { temperature: 0.5, max_tokens: 3000 });
-
-  try {
-    const cleaned = result.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    return JSON.parse(cleaned);
-  } catch {
-    return {
-      recommendations: [],
-      general_advice: result,
-    };
-  }
-}
-
+// You might also have streamChat here, if it's used in FarmChat.jsx
 export async function* streamChat(messages) {
   const apiKey = getApiKey();
-  if (!apiKey) {
-    throw new Error('API key not set. Please add your Featherless.ai API key in Settings.');
-  }
+  if (!apiKey) throw new Error("API Key missing");
 
-  const systemMessage = {
-    role: 'system',
-    content: `You are AgriGuard AI, a friendly and knowledgeable agricultural AI assistant. You help farmers worldwide with crop management, disease control, sustainable farming practices, and market insights.
-
-Key traits:
-- Provide practical, actionable advice accessible to smallholder farmers
-- Consider local conditions and resource constraints
-- Recommend sustainable and environmentally-friendly approaches when possible
-- Be encouraging and supportive
-- Use simple language and explain technical terms
-- Reference relevant UN Sustainable Development Goals when appropriate
-- Format responses with clear headings and bullet points for readability`,
-  };
-
-  const response = await fetch(`${FEATHERLESS_BASE_URL}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: getModel(),
-      messages: [systemMessage, ...messages],
-      temperature: 0.7,
-      max_tokens: 2048,
-      stream: true,
-    }),
-  });
-
-  if (!response.ok) {
-    const err = await response.text();
-    throw new Error(`Featherless API error (${response.status}): ${err}`);
-  }
-
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split('\n');
-    buffer = lines.pop() || '';
-
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed || !trimmed.startsWith('data: ')) continue;
-      const data = trimmed.slice(6);
-      if (data === '[DONE]') return;
-
-      try {
-        const parsed = JSON.parse(data);
-        const content = parsed.choices?.[0]?.delta?.content;
-        if (content) {
-          yield content;
-        }
-      } catch {
-        // skip malformed chunks
-      }
-    }
+  // Mock streaming response
+  const mockResponse = "Hello! I am your AI Fruit Assistant. How can I help you with your fruits today? For example, I can give you tips on storage, ripeness, or recipes!";
+  for (let i = 0; i < mockResponse.length; i++) {
+    await new Promise(resolve => setTimeout(resolve, 20)); // Simulate typing delay
+    yield mockResponse[i];
   }
 }

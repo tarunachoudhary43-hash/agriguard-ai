@@ -1,26 +1,26 @@
 import { Link } from 'react-router-dom';
-import { Stethoscope, Wheat, MessageSquare, BarChart3, ArrowRight, Sparkles } from 'lucide-react';
+import { Apple, LineChart, MessageSquare, BarChart3, ArrowRight, Sparkles } from 'lucide-react';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { sdgGoals, impactStats } from '../data/sdgData';
 import './Home.css';
 
 const features = [
   {
-    icon: '🩺',
-    title: 'AI Crop Doctor',
-    desc: 'Upload a photo of your plant and our AI identifies diseases instantly, providing treatment plans and prevention tips.',
-    to: '/crop-doctor',
+    icon: '🍎',
+    title: 'AI Fruit Doctor',
+    desc: 'Upload a photo of your fruit and our AI identifies quality issues, diseases, and storage tips instantly.',
+    to: '/fruit-doctor',
   },
   {
-    icon: '🌱',
-    title: 'Smart Crop Advisor',
-    desc: 'Get AI-powered crop recommendations based on your region, soil type, season, and budget for maximum yield.',
-    to: '/crop-advisor',
+    icon: '📊',
+    title: 'Ripeness Analysis',
+    desc: 'Determine the exact ripeness level of your fruits to ensure peak nutritional value and flavor.',
+    to: '/fruit-analysis',
   },
   {
     icon: '💬',
-    title: 'AI Farm Assistant',
-    desc: 'Chat with our intelligent farming assistant for expert advice on pest control, irrigation, and sustainable practices.',
+    title: 'AI Fruit Assistant',
+    desc: 'Chat with our assistant for expert advice on fruit preservation, culinary uses, and safe handling.',
     to: '/farm-chat',
   },
 ];
@@ -62,21 +62,21 @@ export default function Home() {
             2030 AI Challenge — Powered by Featherless.ai
           </div>
           <h1 className="hero-title">
-            AI-Powered Agriculture for a{' '}
-            <span className="gradient-text">Hunger-Free 2030</span>
+            AI-Powered Analysis for{' '}
+            <span className="gradient-text">Perfect Produce</span>
           </h1>
           <p className="hero-subtitle">
-            Empowering millions of smallholder farmers worldwide with AI-driven crop disease
-            detection, smart recommendations, and expert farming guidance — one harvest at a time.
+            Empowering households and farmers with AI-driven fruit quality analysis,
+            ripeness detection, and preservation guidance — one fruit at a time.
           </p>
           <div className="hero-actions">
-            <Link to="/crop-doctor" className="btn btn-primary btn-lg">
-              <Stethoscope size={20} />
-              Diagnose Your Crop
+            <Link to="/fruit-doctor" className="btn btn-primary btn-lg">
+              <Apple size={20} />
+              Analyze Fruit
             </Link>
-            <Link to="/farm-chat" className="btn btn-secondary btn-lg">
-              <MessageSquare size={20} />
-              Chat with AI
+            <Link to="/fruit-analysis" className="btn btn-secondary btn-lg">
+              <Sparkles size={20} />
+              Check Ripeness
             </Link>
           </div>
           <div className="hero-stats">
@@ -102,11 +102,11 @@ export default function Home() {
           </div>
           <h2 className="section-title">
             Intelligent Tools for{' '}
-            <span className="gradient-text">Every Farmer</span>
+          <span className="gradient-text">Every Consumer</span>
           </h2>
           <p className="section-subtitle">
-            From disease detection to market insights, AgriGuard AI gives you the power of
-            precision agriculture right at your fingertips.
+          From quality analysis to ripeness detection, AgriGuard AI gives you the power to
+          select and store perfect produce every time.
           </p>
           <div className="features-grid">
             {features.map((f, i) => (
@@ -166,14 +166,14 @@ export default function Home() {
         <div className="cta-box">
           <h2 className="cta-title">
             Ready to{' '}
-            <span className="gradient-text">Transform Your Farm?</span>
+          <span className="gradient-text">Choose Better Fruit?</span>
           </h2>
           <p className="cta-desc">
-            Start using AI-powered tools to increase yields, detect diseases early, and build a
-            more sustainable farming future.
+          Start using AI-powered tools to ensure peak nutrition, detect spoilage early, and build a
+          more sustainable, waste-free kitchen.
           </p>
           <div className="cta-actions">
-            <Link to="/crop-doctor" className="btn btn-primary btn-lg">
+          <Link to="/fruit-doctor" className="btn btn-primary btn-lg">
               Get Started Free
               <ArrowRight size={18} />
             </Link>
